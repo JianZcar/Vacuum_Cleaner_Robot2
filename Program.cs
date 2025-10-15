@@ -229,7 +229,7 @@
             Console.WriteLine("Initialize robot");
 
 
-            IStrategy perimeter_hugger_strategy = new SpiralStrategy();
+            IStrategy perimeter_hugger_strategy = new PerimeterHuggerStrategy();
 
 
             Map map = new Map(20, 10);
