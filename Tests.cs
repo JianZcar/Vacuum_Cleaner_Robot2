@@ -17,7 +17,7 @@ namespace RobotCleaner.Tests
         public void Robot_ShouldNotMoveIntoObstacle()
         {
             var map = new Map(5, 5);
-            var strategy = new PerimeterHuggerStrategy();
+            var strategy = new SpiralStrategy();
             var robot = new Robot(map, strategy);
 
             map.AddObstacle(1, 0);
