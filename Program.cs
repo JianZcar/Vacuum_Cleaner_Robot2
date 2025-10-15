@@ -159,6 +159,68 @@
         }
     }
 
+    public class PerimeterHuggerStrategy : IStrategy
+    {
+        public void Clean(Robot robot)
+        {
+            while (robot.Move(robot.X + 1, robot.Y))
+            {
+                robot.CleanCurrentSpot();
+            }
+            while (robot.Move(robot.X, robot.Y + 1))
+            {
+                robot.CleanCurrentSpot();
+            }
+            while (robot.Move(robot.X - 1, robot.Y))
+            {
+                robot.CleanCurrentSpot();
+            }
+            while (robot.Move(robot.X, robot.Y - 1))
+            {
+                robot.CleanCurrentSpot();
+            }
+        }
+    }
+
+    public class SpiralStrategy : IStrategy
+    {
+        public void Clean(Robot robot)
+        {
+            int max_x = 1;
+            int max_y = 1;
+            while (max_x < robot.Map.Width || max_y < robot.Map.Height)
+            {
+                for (int movement = 0; movement < max_x; movement++)
+                {
+                    movement = (robot.Move(robot.X + 1, robot.Y)) ? movement : (robot.Move(robot.X + 2, robot.Y) ? movement + 2 : movement);
+                    robot.CleanCurrentSpot();
+                }
+                max_x++;
+
+                for (int movement = 0; movement < max_y; movement++)
+                {
+                    movement = (robot.Move(robot.X, robot.Y + 1)) ? movement : (robot.Move(robot.X, robot.Y + 2) ? movement + 2 : movement);
+                    robot.CleanCurrentSpot();
+                }
+                max_y++;
+
+                for (int movement = 0; movement < max_x; movement++)
+                {
+                    movement = (robot.Move(robot.X - 1, robot.Y)) ? movement : (robot.Move(robot.X - 2, robot.Y) ? movement + 2 : movement);
+                    robot.CleanCurrentSpot();
+                }
+                max_x++;
+
+                for (int movement = 0; movement < max_y; movement++)
+                {
+                    movement = (robot.Move(robot.X, robot.Y - 1)) ? movement : (robot.Move(robot.X, robot.Y - 2) ? movement + 2 : movement);
+                    robot.CleanCurrentSpot();
+                }
+                max_y++;
+            }
+        }
+    }
+
     public class Program
     {
 
@@ -167,7 +229,8 @@
             Console.WriteLine("Initialize robot");
 
 
-            IStrategy some_strategy = new SomeStrategy();
+            IStrategy perimeter_hugger_strategy = new PerimeterHuggerStrategy();
+
 
             Map map = new Map(20, 10);
             // map.Display( 10,10);
@@ -178,7 +241,8 @@
             map.AddObstacle(12, 1);
             map.Display(11, 8);
 
-            Robot robot = new Robot(map, some_strategy);
+            Robot robot = new Robot(map, perimeter_hugger_strategy);
+            robot.Move(10, 5);
 
             robot.StartCleaning();
 
@@ -186,4 +250,3 @@
         }
     }
 }
-
